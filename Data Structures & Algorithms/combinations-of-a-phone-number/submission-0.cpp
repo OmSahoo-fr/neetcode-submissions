@@ -1,0 +1,20 @@
+class Solution {
+public:
+    vector<string> letterCombinations(string digits) {
+        vector<string> dir {" ", " ", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+        vector<string> res;
+        if (digits == "") return {};
+        solver(dir, digits, "", res);
+        return res;
+    }
+private:
+    void solver (vector<string>& dir, string digits, string group, vector<string>& res) {
+        if (group.size() == digits.size()) {
+            res.push_back(group);
+            return;
+        }
+        for (char letter : dir[digits[group.size()] - '0']) {
+            solver(dir, digits, group + letter, res);
+        }
+    }
+};
